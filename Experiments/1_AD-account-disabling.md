@@ -20,7 +20,7 @@ So best thing to do here, is to find the user's active session and terminate it.
 If we know the workstation the user is logged into, we can use the command:  
 `quser /server:<CLIENT_NAME>`  
 and then:  
-`logoff <SESSION_ID> /server:<CLIENT_NAME>`  
+`logoff <SESSION_ID> /server:<CLIENT_NAME>`
 
 If we don't know the session name, we can make a script that searches all domain-joined workstations and finds the active session with the given account name.
 
@@ -48,20 +48,20 @@ foreach ($Computer in $Computers) {
 }
 ```
 
-Then again find the **session ID** and **client name** run the command to log the user off.
+Then again find the **session ID** and **client name** and run the command to log the user off.
 
 ## Recap
 
 | Situation          | Result                                                                                                                                        | Action to take                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | User logged in     | Session remains active and valid                                                                                                              | Force the user to log off and take the necessary security steps |
-| User not logged in | Cached credentials might be used; Session will be invalid though, user will be required to relog and won't be able to access domain materials |
+| User not logged in | Cached credentials might be used; Session will be invalid though, user will be required to relog and won't be able to access domain materials | Recommended security steps                                      |
 
 # 2. AD -> Entra ID behavior
 
 ## User logged in and active in browser
 
-The current session will typically remain active. This is because cookies and refresh token might be keeping the session alive.
+The current session will typically remain active. This is because cookies and/or refresh token might be keeping the session alive.
 
 However the session usually terminates immediatelly after the user gets redirected, or tries to access something else on the website, then the session refreshes and the user gets signed out, unable to log back in.
 
